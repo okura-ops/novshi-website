@@ -1,4 +1,28 @@
+# 非公開ページ（/partners/ /proposal/）は、どのクローラーにも渡さない。
+# 検索避けは3点セットで維持する（Layoutのnoindex・本ファイル・astro.config.mjsのsitemap filter）。
 User-agent: *
+Disallow: /partners/
+Disallow: /proposal/
+Allow: /
+
+# AI検索・生成AIのクローラーを明示する（2026-12-13）。
+# 上の「*」で既に許可されている状態と同じで、権限は変えていない。
+# 名前を書いておくと、各社の挙動を robots.txt 側から切り替えられる。
+# 非公開ページの Disallow は、グループごとに書かないと効かない（より具体的な
+# User-agent グループに一致したクローラーは「*」の行を読まない）。
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Amazonbot
 Disallow: /partners/
 Disallow: /proposal/
 Allow: /

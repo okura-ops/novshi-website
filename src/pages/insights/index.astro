@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import CTASection from '../../components/CTASection.astro';
+
+// 読みものの一覧。新しい記事を足したら、ここの配列にも1行足す。
+// 狙っているのは検索数の大きい一般語ではなく、費用・比べ方・止まった原因のように
+// 相談の直前に調べる言葉（novshi-hq `01_strategy/ai_search_visibility_v1.md` A6）。
+const articles = [
+  {
+    slug: 'recruitment-outsourcing-cost-fukuoka',
+    title: '福岡で採用代行を頼むときの費用は、何にいくら払っているのか',
+    lead: '見積もりが比べられないのは、初期費用・運用費・広告の出稿費が1行にまとまっているからです。3つに分けて見ます。',
+    published: '2026-12-13',
+    topic: '採用支援',
+  },
+  {
+    slug: 'indeed-clicks-but-no-applications',
+    title: 'Indeedでクリックは来るのに応募が来ない。どこから見るか',
+    lead: '原稿を書き直す前に、表示・クリック率・応募率のどこで止まっているかを決めます。判定できる分母があるかを先に見ます。',
+    published: '2026-12-13',
+    topic: '採用支援',
+  },
+  {
+    slug: 'choosing-a-recruitment-partner',
+    title: '九州の中小企業が、採用支援会社を選ぶときに見ているところ',
+    lead: '支援の型は3つに分かれます。いま足りないのが露出か、手か、前提か。契約前に聞く5つの質問も載せました。',
+    published: '2026-12-13',
+    topic: '採用支援',
+  },
+  {
+    slug: 'housing-for-foreign-workers',
+    title: '特定技能・技能実習の住まいを会社で用意するときの実務',
+    lead: '居室の基準、本人名義の契約が通らない理由、1棟を借り上げたときに消える手間を、段取りの順に整理しました。',
+    published: '2026-12-13',
+    topic: '社宅・空き家',
+  },
+  {
+    slug: 'company-housing-or-allowance',
+    title: '社宅を用意するか、住宅手当を出すか。費用・手間・定着で比べる',
+    lead: '同じ金額を出しても、本人に届く額と担当者の手間が変わります。向かない場合もはっきり書きました。',
+    published: '2026-12-13',
+    topic: '社宅・空き家',
+  },
+];
+
+const listJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': 'https://novshi.co.jp/insights#list',
+  name: 'novshi 読みもの',
+  itemListElement: articles.map((a, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: a.title,
+    url: 'https://novshi.co.jp/insights/' + a.slug,
+  })),
+};
+---
+
+<Layout
+  title="読みもの | 株式会社novshi"
+  description="採用の費用の見方、応募が出ないときの切り分け、社宅の実務。九州の中小企業からよくいただく相談を、判断できる形で書いています。"
+  jsonLd={listJsonLd}
+>
+  <Hero
+    title="読みもの"
+    subtitle="相談の直前に調べることを、判断できる形で書いています。"
+    compact={true}
+  />
+
+  <section class="sec-lg bg-white border-t border-gray-100">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl mb-12 fade-in-up">
+        <p class="text-gray-700 leading-[1.9]">
+          数を出すより、聞かれることに答えるほうを選んでいます。費用の内訳、応募が止まった原因の見分け方、社宅の段取り。商談で実際に説明している内容と同じことを書いています。
+        </p>
+      </div>
+
+      <div class="max-w-3xl stagger">
+        {articles.map((a) => (
+          <article class="border-t border-gray-200 py-8">
+            <p class="text-xs text-gray-500 mb-3">
+              <span class="font-num">{a.published.replace('-', '年').replace('-', '月') + '日'}</span>
+              <span class="ml-4">{a.topic}</span>
+            </p>
+            <h2 class="text-lg lg:text-xl font-bold leading-[1.6]">
+              <a href={'/insights/' + a.slug} class="text-gray-900 hover:opacity-70 transition-opacity duration-200">{a.title}</a>
+            </h2>
+            <p class="mt-3 text-[15px] text-gray-700 leading-[1.9]">{a.lead}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-10 max-w-3xl text-sm text-gray-500 fade-in-up">
+        サービスの内容は<a href="/services" class="underline underline-offset-4 hover:text-gray-900">サービスのページ</a>、費用や進め方の短い答えは<a href="/faq" class="underline underline-offset-4 hover:text-gray-900">よくあるご質問</a>にまとめています。
+      </p>
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>

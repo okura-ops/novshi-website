@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import CTASection from '../components/CTASection.astro';
+
+// よくあるご質問。商談で実際に聞かれることだけを置く。
+// 答えの事実は novshi-hq の `05_content/brand/novshi_company_facts.md`（開示区分は §5）と
+// `docs/operations/pricing_and_sales.md` に合わせる。料金レンジ（BPO 月10万円〜）は公開可。
+// 非開示: IRR・指値・個別の賃料実額・クライアント名・経営モデル。
+// 下のFAQPage構造化データは、ここに書いた本文をそのまま流し込む（見えない内容を足さない）。
+const groups = [
+  {
+    id: 'recruit',
+    title: '採用支援・経営支援について',
+    tone: 'light',
+    items: [
+      {
+        q: '対応しているエリアはどこまでですか。',
+        a: '拠点は福岡市で、九州を中心に全国のご相談を受けています。打ち合わせはオンラインが中心で、福岡県内と近県は訪問もします。求人原稿づくりや媒体の運用は、距離の影響をほとんど受けません。',
+      },
+      {
+        q: '費用はどれくらいかかりますか。',
+        a: '採用支援は、採用ホームページや求人の設計をする初期費用と、運用を続ける月額の2本立てです。業務をまとめて引き受けるかたちは月10万円から承っています。Indeedなどの広告出稿費は媒体へのお支払いなので、当社の運用費とは分けてお見積りします。範囲を決めてからお出しするため、初回のご相談に費用はかかりません。',
+      },
+      {
+        q: '求人原稿だけ、媒体の運用だけでも頼めますか。',
+        a: 'お受けできます。ただ、原稿だけ書き直しても応募が増えないことはよくあります。誰を採るかは事業と組織のかたちで決まるので、そこが定まっていないと、言葉を変えても届く相手が変わりません。一部だけお受けするときも、最初に全体を見てからにしています。',
+      },
+      {
+        q: '制作会社や代理店と契約中でも相談できますか。',
+        a: 'できます。いまの契約を切り替えていただく前提ではありません。求人媒体の管理画面に当社が入って運用するかたちも、原稿やページの案だけをお渡しして取引先に反映してもらうかたちも選べます。',
+      },
+      {
+        q: '効果が出るまでどれくらいかかりますか。',
+        a: '求人原稿の書き直しと媒体の設定変更は、2〜4週間で応募数に表れます。採用のしくみづくりと定着まで含めると3〜6か月です。検索やAIの回答に社名が出るようになるまでは、さらに時間がかかります。',
+      },
+      {
+        q: '外国人の採用にも対応していますか。',
+        a: '有料職業紹介事業の許可（40-ユ-301708）を持っており、人材のご紹介ができます。あわせて住まいの用意まで引き受けられるのが当社の特徴です。内定したのに住まいが決まらず入社に至らない、という止まり方を防げます。',
+      },
+    ],
+  },
+  {
+    id: 'shataku',
+    title: '空き家活用・社宅について',
+    tone: 'alt',
+    items: [
+      {
+        q: '社宅は何棟から借りられますか。',
+        a: '1棟からお貸しします。契約は御社と当社の1本だけです。入退去のたびの清掃と原状回復、生活に要る備品の用意まで、こちらで段取りします。',
+      },
+      {
+        q: '掲載されている物件に、希望の地域がありません。',
+        a: 'いま持っている物件から選んでいただく形ではありません。勤務地と条件を伺ってから、その場所で空き家を探して直します。対象エリアは気にせずご相談ください。登録支援機関・監理団体さまを通じたご紹介も承っています。',
+      },
+      {
+        q: '敷金・礼金はかかりますか。',
+        a: '法人向けの1棟借り上げは、敷金・礼金・仲介手数料なしが基本です。自分たちで買って直しているので、あいだに乗る手数料がありません。',
+      },
+      {
+        q: '技能実習や特定技能の居室の基準に対応していますか。',
+        a: '技能実習は寝室4.5㎡以上・2名以下、特定技能1号は居室7.5㎡以上に対応します。1棟まるごとお貸しするので、台所や水まわりを住む人数に合わせて直せます。',
+      },
+      {
+        q: '空き家を買い取ってもらえますか。',
+        a: '熊本・福岡で100件を超える空き家に携わってきました。売りたい家、貸したいけれど手が回らない家の情報もお寄せください。現地を見たうえで、買い取りか管理かをお返事します。',
+      },
+    ],
+  },
+  {
+    id: 'tenant',
+    title: '入居をお考えの方から',
+    tone: 'light',
+    items: [
+      {
+        q: '内覧や空き状況は、どこから聞けますか。',
+        a: 'LINEが一番早く、空き状況の確認と内覧の予約をそのままやり取りできます。募集中の物件は入居者募集のページに載せています。',
+        link: { href: '/rent', label: '入居者募集の物件一覧を見る' },
+      },
+      {
+        q: '保証人は必要ですか。',
+        a: '保証会社の審査をお願いしています。保証人を立てられない方も、まずご相談ください。',
+      },
+      {
+        q: '生活保護を受けていても申し込めますか。',
+        a: 'お申し込みいただけます。役所とのやり取りが必要になるので、お申し込みの前に進め方をご案内します。',
+      },
+    ],
+  },
+  {
+    id: 'company',
+    title: '会社のことについて',
+    tone: 'alt',
+    items: [
+      {
+        q: 'novshiは何をしている会社ですか。',
+        a: '空き家を買って直して貸す不動産の事業と、地方の中小企業の組織・事業の立て直しを支える経営支援の事業を、福岡から手がけています。空き家は熊本・福岡で100件を超える数に携わってきました。2つの事業はつながっていて、経営支援で出会った企業から空き家の情報が入り、その企業が社宅の借り手にもなります。',
+      },
+      {
+        q: '社名は何と読みますか。',
+        a: '「ノブシ」と読みます。株式会社novshi、法人番号は3290001111847で、本店は福岡市東区です。似た社名の会社と間違われることがあるので、お問い合わせの際はご確認ください。',
+      },
+      {
+        q: '不動産の売買や賃貸の仲介はしていますか。',
+        a: 'していません。宅地建物取引業の免許を持っていないため、仲介はお受けできません。当社が行うのは、自分たちで買った家を自分たちで貸すことです。',
+      },
+      {
+        q: '検討の前に資料をもらえますか。',
+        a: 'お送りします。お問い合わせフォームの種別で「資料請求」をお選びください。採用支援・改善支援・社宅活用の資料をお渡しします。',
+        link: { href: '/contact?type=doc', label: '資料を請求する' },
+      },
+    ],
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://novshi.co.jp/faq#faq',
+  inLanguage: 'ja',
+  isPartOf: { '@id': 'https://novshi.co.jp/#organization' },
+  mainEntity: groups.flatMap((g) =>
+    g.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    }))
+  ),
+};
+---
+
+<Layout
+  title="よくあるご質問 | 株式会社novshi"
+  description="費用・対応エリア・進め方・社宅の条件・入居の相談先まで、商談や問い合わせで実際に聞かれることへの回答をまとめました。"
+  jsonLd={faqJsonLd}
+>
+  <Hero
+    title="よくあるご質問"
+    subtitle="商談や問い合わせで実際にいただく質問に、分かっている範囲でそのままお答えします。"
+    compact={true}
+  />
+
+  <section class="sec-tight bg-white border-t border-gray-100">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl fade-in-up">
+        <p class="text-gray-700 leading-[1.9]">
+          費用や進め方は、答えを濁すほど判断に時間がかかります。決まっていることは決まっていると書き、物件や人数で変わるものは「変わる」と書きました。ここに無いことは、お問い合わせのときに直接お尋ねください。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((group) => (
+    <section id={group.id} class:list={['sec-lg scroll-mt-24', group.tone === 'alt' ? 'bg-bg-secondary' : 'bg-white border-t border-gray-100']}>
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <h2 class="text-2xl lg:text-3xl font-bold text-gray-900 mb-10 fade-in-up">{group.title}</h2>
+        <dl class="max-w-3xl stagger">
+          {group.items.map((item) => (
+            <div class="border-t border-gray-200 py-7">
+              <dt class="text-base lg:text-lg font-bold text-gray-900 leading-[1.6]">{item.q}</dt>
+              <dd class="mt-3 text-[15px] text-gray-700 leading-[1.9]">
+                {item.a}
+                {item.link && (
+                  <span class="block mt-3">
+                    <a href={item.link.href} class="text-sm font-semibold text-gray-900 underline underline-offset-4 hover:opacity-70 transition-opacity duration-200">{item.link.label}</a>
+                  </span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <section class="sec-tight bg-white border-t border-gray-200">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl fade-in-up">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">ここに無いことを聞きたいとき</h2>
+        <p class="text-[15px] text-gray-700 leading-[1.9] mb-6">
+          入居に関することはLINEが早く、法人からのご相談はフォームが確実です。資料だけ先に見たい場合も、同じフォームから受け付けています。
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#1A1A1A] rounded-none hover:opacity-85 transition-opacity duration-200">フォームで相談する</a>
+          <a href="https://lin.ee/Ylj7svr" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#06C755] rounded-none hover:opacity-85 transition-opacity duration-200">LINEで相談する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="聞きながら決めても遅くありません"
+    subtitle="何から手を付けるべきかの整理だけでも、お受けしています。"
+  />
+</Layout>

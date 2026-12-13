@@ -16,9 +16,18 @@ interface Props {
    * 業者がサービス紹介や採用情報へ迷い込み、戻る導線が無くなるため。
    */
   bare?: boolean;
+  /**
+   * ページ固有の構造化データ（FAQPage・Article・BreadcrumbList 等）。
+   * AIの回答に引用されるには、本文に書いてあるだけでなく機械が読める形が要る
+   * （novshi-hq `01_strategy/ai_search_visibility_v1.md` の A1）。
+   * **本文に出していない内容をここに書かない。** 見えない情報を構造化データだけで
+   * 主張するのはGoogleのスパムポリシー違反にあたる。
+   */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = '株式会社novshi — 九州の中小企業の採用支援・組織改善と、空き家活用。仕事と住まいを支える会社です。', preloadImage, noindex = false, bare = false } = Astro.props;
+const { title, description = '株式会社novshi — 九州の中小企業の採用支援・組織改善と、空き家活用。仕事と住まいを支える会社です。', preloadImage, noindex = false, bare = false, jsonLd } = Astro.props;
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // 公開URLは末尾スラッシュなしが正（配信側が /about/ → /about に転送する）。
 // build.format:'file' では Astro.url.pathname が /about.html を返すため、
 // canonical/og:url を作る前に index.html・.html・末尾スラッシュを落とす（トップは '/'）
@@ -58,19 +67,52 @@ const canonicalURL = new URL(canonicalPath, Astro.site || 'https://novshi.co.jp'
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* 法人の同定情報。社名が novis・NOSH と混同され、「株式会社novshi 評判」で
+        法人データベースの自動生成ページだけが上位に出ていたため、読み・法人番号・許可番号・
+        営業範囲を機械可読にした（2026-12-13。novshi-hq `01_strategy/ai_search_visibility_v1.md` A2）。
+        電話番号は `.env.local` 管理のためここには置かない。 */}
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://novshi.co.jp/#organization",
       "name": "株式会社novshi",
-      "alternateName": "novshi Inc.",
+      "alternateName": ["novshi Inc.", "ノブシ", "novshi"],
       "url": "https://novshi.co.jp",
       "logo": "https://novshi.co.jp/logo-black.png",
+      "image": "https://novshi.co.jp/og-image.png",
       "description": "九州の中小企業の採用支援・組織改善と、空き家活用。仕事と住まいを支える会社です。",
+      "slogan": "あるものから、新しい豊かさをつくる。",
       "foundingDate": "2025-10",
       "founder": { "@type": "Person", "name": "大倉佑介" },
       "address": { "@type": "PostalAddress", "postalCode": "813-0017", "addressRegion": "福岡県", "addressLocality": "福岡市東区", "streetAddress": "香椎照葉6-2-51", "addressCountry": "JP" },
-      "sameAs": []
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "福岡県" },
+        { "@type": "AdministrativeArea", "name": "九州" },
+        { "@type": "Country", "name": "日本" }
+      ],
+      "vatID": "T3290001111847",
+      "identifier": [
+        { "@type": "PropertyValue", "name": "法人番号", "value": "3290001111847" },
+        { "@type": "PropertyValue", "name": "有料職業紹介事業許可", "value": "40-ユ-301708" }
+      ],
+      "knowsAbout": ["採用支援", "求人広告の運用", "組織・事業・経営の改善支援", "外国人材の採用と定着", "空き家の活用", "社宅"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "novshiのサービス",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "採用支援", "url": "https://novshi.co.jp/services#recruitment" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "組織・事業・経営の改善支援", "url": "https://novshi.co.jp/services#consulting" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "空き家活用×社宅", "url": "https://novshi.co.jp/services#akiya" } }
+        ]
+      },
+      "sameAs": [
+        "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3290001111847",
+        "https://startup-db.com/companies/vNOKZXOUQLVp185L"
+      ]
     })} />
+    {extraJsonLd.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
     <title>{title}</title>
   </head>
   <body class="min-h-screen flex flex-col">
