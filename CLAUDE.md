@@ -12,8 +12,10 @@ Astro + Tailwind の静的サイト。デザインの正本は novshi-hq の
 - Workerプロジェクト名: `novshi-website`（Cloudflareアカウント Okura@novshi.co.jp）
 - DNS: Cloudflare（NS＝ken/priscilla.ns.cloudflare.com。レジストラはさくら＝JPRS）
 - 移行の経緯・検証記録: novshi-hq `07_admin/dns_migration/cloudflare_pages_migration_runbook_20260822.md`
-- Vercelプロジェクトは残っているが**novshi.co.jpの配信はしていない**（切り戻し用に2週間程度残置。
-  その後削除予定）。Vercelのプレビューを見て「本番を確認した」と判断しない
+- 旧VercelのGit連携と独自ドメイン2件は解除済み。再接続せず、公開確認には独自ドメインを使う。
+- 標準のworkers.dev配信は無効。開発用バージョンプレビューは維持。本番の独自ドメイン2件はCloudflareのWorkerで管理。
+- ビルド後に `node scripts/check-delivery.mjs` で設定、www転送、検索対象外ページを検査する。
+- 配信先の移行時は旧環境の担当者・残置理由・期限・再確認日を記録する。完了条件は独自ドメインとサイトマップ全件の実測、旧自動配信の停止、台帳と手順書の更新。
 
 ### 配信元の確認方法（キャッシュに騙されないこと）
 
@@ -35,7 +37,7 @@ curl -s -I https://novshi.co.jp/ | grep -i "^server\|^cf-ray"   # cloudflare + C
 |:---|:---|
 | `wrangler.jsonc` | Workers配信設定。`run_worker_first: true` は**wwwリダイレクトを発火させるために必須**（外すとwwwが素通りして重複コンテンツになる） |
 | `worker/index.js` | `www.novshi.co.jp` → apex の301。ダッシュボードのRedirect Rulesではなくここが正本 |
-| `vercel.json` | 移行期の保険（Vercelでも下層ページが404にならないようにする）。Vercel削除まで残す |
+| `scripts/check-delivery.mjs` | ビルド後の配信設定と転送の検査 |
 
 ### URL設計（末尾スラッシュなしが正）
 

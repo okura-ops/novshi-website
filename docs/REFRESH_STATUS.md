@@ -3,11 +3,12 @@
 > 途中から再開するための状態記録。作業ブランチ・完了範囲・保留中の判断・再開手順をまとめる。
 > このファイルは作業引き継ぎ用。デザインの正本は novshi-hq `05_content/brand/novshi_design_system_v4.md`、文章の正本は novshi-hq `docs/operations/writing_style.md`。
 
-## 現在地
+> 2026-12-30追記　以下は2026年7月当時の記録。現行の配信手順はルートの CLAUDE.md を参照。旧ブランチから本番へ反映しない。
+
+## 当時の状況
 - リポジトリ: `C:\novshi-website`（Astro 6 + Tailwind CSS 4 / SSG）。GitHub `okura-ops/novshi-website`。
 - **作業ブランチ: `feat/monotone-refresh`**（`main` の先。**まだ main 未マージ＝本番 novshi.co.jp は旧v3のまま**）。
-- 公開フロー: `main` に push = Vercel 自動デプロイ＝即本番。**feature ブランチ push = Vercel プレビュー**（Vercelログイン必須の保護つき）。
-  - プレビューURL: `https://novshi-website-git-feat-monotone-refresh-okura-ops-projects.vercel.app`
+- 現行の公開先はCloudflare Workers。旧Vercelプレビューは使用しない。
 - **大倉の承認後に `main` へマージ**して本番公開する運用。
 
 ## 完了した範囲（main..HEAD の主なコミット）
@@ -54,7 +55,7 @@ cd C:\novshi-website
 git checkout feat/monotone-refresh
 npm run dev            # localhost:4321 で確認
 npm run build          # ビルド検証
-# 変更 → コミット → git push origin feat/monotone-refresh（Vercelプレビュー更新）
+# 変更 → コミット → git push origin feat/monotone-refresh（旧手順、実行しない）
 # 承認後: main へマージ = 本番公開
 ```
 - ヒーローのデザイン検討モック（3案）は Claude Design プロジェクト「モノトーン刷新・ビジュアル方向検討」に残置。
