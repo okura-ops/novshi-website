@@ -2,6 +2,8 @@
 // デプロイ: Workers Builds が `npm run build` → `npx wrangler deploy` を実行する
 {
   "name": "novshi-website",
+  "workers_dev": false,
+  "preview_urls": true,
   "main": "worker/index.js",
   "compatibility_date": "2026-08-01",
   "assets": {
